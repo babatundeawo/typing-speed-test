@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TypeSprint – Typing Speed Test</title>
+<meta name="description" content="Free typing speed test. Measure your words per minute and accuracy, track your best scores, and install it like an app. Works offline.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1220" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TypeSprint">
+<meta property="og:title" content="TypeSprint – Typing Speed Test">
+<meta property="og:description" content="How fast can you type? Find out in 60 seconds.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://babatundeawo.github.io/typing-speed-test/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#box">Skip to the test</a>
+<header class="bar">
+  <div class="logo"><img src="icon.svg" alt="" width="32" height="32"><span>TypeSprint</span></div>
+  <button id="install" class="ghost" hidden>Install app</button>
+</header>
+<main>
+  <h1>How fast can you type?</h1>
+  <p class="lead">Pick a length, start typing, and get your words per minute and accuracy.</p>
+  <div class="modes" role="group" aria-label="Test length">
+    <button data-d="15" aria-pressed="false">15s</button>
+    <button data-d="30" aria-pressed="false">30s</button>
+    <button data-d="60" aria-pressed="true">60s</button>
+    <button data-d="120" aria-pressed="false">2 min</button>
+  </div>
+  <section class="stats" aria-label="Live results">
+    <div class="stat big"><span id="wpm">0</span><small>WPM</small></div>
+    <div class="stat"><span id="acc">100%</span><small>Accuracy</small></div>
+    <div class="stat ringwrap">
+      <svg viewBox="0 0 50 50" width="64" height="64" aria-hidden="true"><circle class="track" cx="25" cy="25" r="22"/><circle id="ring" cx="25" cy="25" r="22" transform="rotate(-90 25 25)"/></svg>
+      <span id="time">60</span>
+    </div>
+  </section>
+  <div id="box" class="box">
+    <div id="text" class="text" aria-hidden="true"></div>
+    <input id="input" type="text" aria-label="Type the text shown above" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <p id="hint" class="hint">Click here and start typing. The timer starts on your first key.</p>
+  </div>
+  <div class="actions">
+    <button id="restart" class="primary">Restart</button>
+    <button id="fresh" class="ghost">New text</button>
+  </div>
+  <section id="result" class="result" aria-live="polite" hidden>
+    <h2>Time’s up</h2>
+    <p class="score"><strong id="rWpm">0</strong> WPM</p>
+    <p id="rDetail"></p>
+    <p id="rBest"></p>
+  </section>
+  <section class="history" aria-labelledby="hh">
+    <h2 id="hh">Recent tests</h2>
+    <ol id="hist"><li class="empty">No tests yet. Your last five will appear here.</li></ol>
+  </section>
+  <p class="ios" id="ios" hidden>On iPhone: tap Share, then “Add to Home Screen” to install.</p>
+</main>
+<footer>Works offline. Your scores stay on this device.</footer>
+<script src="app.js"></script>
+</body>
+</html>
